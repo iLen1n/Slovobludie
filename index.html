@@ -63,7 +63,7 @@
         <section id="instructions" class="panel-page">
             <div class="text">
                 <h2>Как это работает</h2>
-                <p>Одри загадывает слово. Зрители пишут в чат любые слова, а игра показывает, насколько каждое близко к загаданному: чем меньше число, тем ближе. Кто напишет само слово — побеждает, а Одри поздравляет его в чате.</p>
+                <p>Одри загадывает слово. Зрители пишут в чат любые слова, а игра показывает, насколько каждое близко к загаданному: чем меньше число, тем ближе. Кто напишет само слово — побеждает.</p>
 
                 <h2>Как поставить на стрим</h2>
                 <ol>
@@ -84,11 +84,13 @@
                 <ul>
                     <li><b>!слв-рес</b> — загадать новое слово</li>
                     <li><b>!слв-подсказка</b> — подсказка сразу, без голосования</li>
-                    <li><b>!одри</b> — Одри сама пишет загаданное слово (проверка, в топ не идёт)</li>
                 </ul>
 
-                <h2>Бот Одри</h2>
-                <p>Чтобы Одри писала в чат о победах, вставь в настройках её токен. После сохранения заново скопируй ссылку для OBS — токен будет внутри неё, поэтому не показывай эту ссылку на стриме. Если в чате режим «только для фолловеров», дай Одри модерку.</p>
+                <div class="odri-only">
+                    <h2>Бот Одри</h2>
+                    <p>Одри пишет в чат о победах. Вставь в настройках её токен и сохрани, потом заново скопируй ссылку для OBS — токен будет внутри неё, поэтому не показывай эту ссылку на стриме. Если в чате режим «только для фолловеров», дай Одри модерку.</p>
+                    <p><b>!одри</b> — Одри сама пишет загаданное слово (для проверки, в топ не идёт). Только для модераторов.</p>
+                </div>
             </div>
         </section>
         <section id="info" class="content-box">
@@ -122,7 +124,7 @@
                             <div class="title">Перезапуск игры после победы (секунды)</div>
                             <input type="number" id="restart-time" name="restart_time" placeholder="20" min="0">
                         </div>
-                        <div class="setting">
+                        <div class="setting odri-only">
                             <div class="title" title="OAuth-токен аккаунта odri_theyork со скоупами chat:read и chat:edit. Не показывай его на стриме!">Токен Odri (oauth, не светить!)</div>
                             <input type="password" id="odri-token" name="odri_token" placeholder="oauth:xxxxxxxx" autocomplete="off">
                         </div>
@@ -155,7 +157,7 @@
                                 <input type="checkbox" id="win-avatar-enable">
                             </div>
                         </div>
-                        <div class="setting checkbox-container">
+                        <div class="setting checkbox-container odri-only">
                             <label class="title" for="win-notification-enable"
                                 title='Пишет бот Odri (odri_theyork). Дай ей модерку, чтобы работало в режиме только для фоловеров.'>Odri
                                 сообщает о победе в чате?</label>
@@ -163,7 +165,7 @@
                                 <input type="checkbox" id="win-notification-enable" checked>
                             </div>
                         </div>
-                        <div class="setting checkbox-container">
+                        <div class="setting checkbox-container odri-only">
                             <label class="title" for="odri-round-enable"
                                 title='Odri пишет в чат, когда загадано новое слово.'>Odri объявляет новый раунд?</label>
                             <div>

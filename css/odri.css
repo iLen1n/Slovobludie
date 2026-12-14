@@ -653,3 +653,8 @@ body.panel-mode .panel-tabs {
     height: 44px;
     font-size: 14px;
 }
+
+/* всё про Одри видно только на канале iLen1n */
+body.panel-mode:not(.odri-home) .odri-only {
+    display: none !important;
+}

@@ -20,6 +20,7 @@ function panel_open_tab(tab) {
 
 function show_control_page() {
     document.body.classList.add('panel-mode');
+    panel_update_odri_visibility();
     if (typeof disconnect_chat_connection === 'function') disconnect_chat_connection();
     if (typeof odri_disconnect === 'function') odri_disconnect();
     // без канала сразу открываем настройки
@@ -29,3 +30,12 @@ function show_control_page() {
 document.querySelectorAll('.panel-tab').forEach(btn => {
     btn.addEventListener('click', () => panel_open_tab(btn.dataset.tab));
 });
+
+// Настройки и инструкция про Одри — только для канала iLen1n
+const ODRI_HOME_CHANNEL = 'ilen1n';
+function panel_update_odri_visibility() {
+    const input = document.getElementById('channel-name');
+    const ch = String((input && input.value) || channel_name || '').trim().toLowerCase();
+    document.body.classList.toggle('odri-home', ch === ODRI_HOME_CHANNEL);
+}
+document.getElementById('channel-name')?.addEventListener('input', panel_update_odri_visibility);

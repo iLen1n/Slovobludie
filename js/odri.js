@@ -54,6 +54,8 @@ function odri_disconnect() {
 
 async function odri_connect(channel) {
     odri_disconnect();
+    // Одри живёт только на канале iLen1n
+    if (String(channel || '').toLowerCase() !== 'ilen1n') return;
     const token = odri_normalize_token(odri_get_token());
     if (!token || !channel) return;
     odri_channel = channel;

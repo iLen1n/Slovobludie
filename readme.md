@@ -4,7 +4,7 @@
 
 **Играть:** https://ilen1n.github.io/Slovobludie/
 
-## Odri в чате
+## Odri в чате (только канал iLen1n)
 
 1. Получи OAuth-токен для аккаунта `odri_theyork` со скоупами `chat:read chat:edit`.
 2. Вставь его в настройках в поле «Токен Odri» и нажми «Сохранить».
