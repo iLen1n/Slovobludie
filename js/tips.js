@@ -1,3 +1,4 @@
+const TIP_REQUIRED_USERS = 3; // сколько человек должны написать !подсказка
 let tip_requests_users = new Set();
 let tip_last_reset_time = Date.now();
 let tip_cooldown_time = 1000 * 60 * 1;
@@ -21,7 +22,7 @@ const tip_progress_bar = document.querySelector('#tip-progress .bar');
 const tip_bulb = document.querySelector('#tip-progress .bulb');
 
 function update_tip_progress(completed = false) {
-    let tip_required = Math.floor(uniqUsers.size / 2);
+    let tip_required = TIP_REQUIRED_USERS;
     let tip_requests_count = completed ? tip_required : tip_requests_users.size;
 
     // Вычисляем прогресс один раз как число 0-100
@@ -56,7 +57,7 @@ async function use_tip(user = '', force = false) {
     }
     if (user) tip_requests_users.add(user);
     let tip_requests_count = tip_requests_users.size;
-    let tip_required = Math.floor(uniqUsers.size / 2); // сколько нужно людей для подсказки 
+    let tip_required = TIP_REQUIRED_USERS; // сколько нужно людей для подсказки 
     // console.log('tip_requests:', tip_requests_count, 'tip_required:', tip_required);
 
     update_tip_progress(force);

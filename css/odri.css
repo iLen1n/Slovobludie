@@ -449,3 +449,15 @@ body.has-custom-bg #statistic {
 @media (prefers-reduced-motion: reduce) {
     .guessing .msg { animation-duration: 0.01ms; }
 }
+
+/* убраны кнопки «помощь» и «подсказка» */
+#menu-button-info,
+#menu-button-tip {
+    display: none !important;
+}
+
+nav li .ico {
+    width: 30px;
+    height: 30px;
+    display: block;
+}
