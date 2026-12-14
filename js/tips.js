@@ -127,6 +127,8 @@ async function use_tip(user = '', force = false) {
     addAnythingToLastWords(new_message);
     addMatchWord(new_message, tip_word.distance);
 
+    if (typeof odri_on_tip === 'function') odri_on_tip(tip_word.word, tip_word.distance);
+
     sendWebhookEvent('game-tip', {
         tip_word: tip_word.word,
         tip_distance: tip_word.distance,

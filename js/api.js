@@ -334,6 +334,8 @@ function getActiveBackend() {
 }
 
 async function sendWinNotification(win) {
+    // В нашей версии о победах пишет Odri (js/odri.js), сервер автора не используется.
+    return;
     try {
         const response = await fetch('https://slovotron-backend.fra3a.ru/api/v1/wins', {
             method: 'POST',

@@ -1,0 +1,78 @@
+/* Оформление канала iLen1n: тёплая «котлетная» гамма, йорк вместо мозга */
+
+:root {
+    --ilen-bg: #1a1310;
+    --ilen-card: #2a1e18;
+    --ilen-accent: #e0913a;   /* поджаристая котлетка */
+    --ilen-accent-2: #f3c56b; /* золото */
+    --ilen-pink: #ff8fb1;     /* писюнявчики */
+}
+
+body {
+    background-color: var(--ilen-bg);
+}
+
+.logo h1 {
+    font-family: "Rubik Mono One", "Google Sans", sans-serif;
+    font-size: 30px;
+    letter-spacing: 0.5px;
+    color: var(--ilen-accent-2);
+    text-shadow: 0 2px 0 #6b3b12;
+}
+
+.logo h1 .ilyich {
+    color: var(--ilen-accent);
+}
+
+.logo .icon {
+    font-size: 40px;
+}
+
+.guessing .msg .msg-content {
+    background-color: var(--ilen-card);
+}
+
+nav li:hover {
+    background-color: #3a2a20;
+}
+
+.button,
+button,
+input[type="button"],
+input[type="submit"] {
+    background-color: #b4621f;
+}
+
+.button:hover,
+button:hover,
+input[type="button"]:hover,
+input[type="submit"]:hover {
+    background-color: var(--ilen-accent);
+}
+
+#winner .title {
+    color: var(--ilen-accent-2);
+}
+
+#winner .winner-name {
+    color: var(--ilen-pink);
+}
+
+#leaderboard .title {
+    color: var(--ilen-accent-2);
+}
+
+footer.main .credits {
+    margin-left: 12px;
+    font-size: 14px;
+    color: #9a8577;
+}
+
+footer.main .credits a {
+    color: var(--ilen-accent);
+}
+
+footer.main {
+    display: flex;
+    align-items: center;
+}

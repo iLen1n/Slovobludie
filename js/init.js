@@ -182,6 +182,8 @@ async function app() {
                 console.warn('Не удалось дождаться подключения к чату Twitch:', e);
             });
 
+            if (typeof odri_connect === 'function') odri_connect(channel_name);
+
             if (currentAppGen !== app_init_gen || !roundStarted) return;
 
             try {

@@ -12,6 +12,8 @@ const gameBackendInput = document.getElementById('game-backend');
 const backendWarning = document.getElementById('backend-warning');
 const wordgunDifficultyInput = document.getElementById('wordgun-difficulty');
 const wordgunSettingBlocks = document.querySelectorAll('.wordgun-setting');
+const odriTokenInput = document.getElementById('odri-token');
+const odriRoundInput = document.getElementById('odri-round-enable');
 let validationTimeout;
 let validationSeq = 0;
 let wordgunOptionsLoaded = false;
@@ -25,7 +27,8 @@ const FORM_URL_PARAMS = [
     'win_notification_enable',
     'sound_enable',
     'backend',
-    'wg_difficulty'
+    'wg_difficulty',
+    'odri_round'
 ];
 
 function clearFormUrlParams() {
@@ -126,8 +129,17 @@ function generateObsLink() {
         params.set('inactive_opacity', overlay_idle_opacity);
     }
 
+    if (odriRoundInput) {
+        params.set('odri_round', odriRoundInput.checked ? '1' : '0');
+    }
+
+    // Токен Odri кладём во фрагмент (#), он не отправляется на сервер
+    let hash = '';
+    const odriToken = (odriTokenInput && odriTokenInput.value.trim()) || '';
+    if (odriToken) hash = '#odri_token=' + encodeURIComponent(odriToken);
+
     if (obsLinkInput) {
-        obsLinkInput.value = baseUrl + '?' + params.toString();
+        obsLinkInput.value = baseUrl + '?' + params.toString() + hash;
         obsLinkInput.disabled = false;
     }
 }
@@ -211,6 +223,21 @@ function loadSettings() {
     const storedWinNotificationInput = getSettingValue(urlParams, 'win_notification_enable', 'win_notification_enable');
     const storedSoundInput = getSettingValue(urlParams, 'sound_enable', 'sound_enable');
     const storedManualGuessInput = localStorage.getItem('manual_guess_enable');
+
+    const storedOdriRound = getSettingValue(urlParams, 'odri_round', 'odri_round');
+    if (typeof odri_round_announce !== 'undefined') {
+        odri_round_announce = storedOdriRound === null ? false : parseBooleanSetting(storedOdriRound);
+        if (odriRoundInput) odriRoundInput.checked = odri_round_announce;
+    }
+    if (odriTokenInput && typeof odri_get_token === 'function') {
+        odriTokenInput.value = odri_get_token();
+    }
+
+    if (!storedChannel) {
+        // по умолчанию — наш канал
+        channel_name = 'iLen1n';
+        if (channelInput) channelInput.value = channel_name;
+    }
 
     if (storedChannel) {
         channel_name = storedChannel;
@@ -307,6 +334,16 @@ if (saveBtn) {
 
         if (soundInput) {
             localStorage.setItem('sound_enable', soundInput.checked);
+        }
+
+        if (odriTokenInput) {
+            const t = odriTokenInput.value.trim();
+            if (t) localStorage.setItem('odri_token', t); else localStorage.removeItem('odri_token');
+        }
+
+        if (odriRoundInput) {
+            localStorage.setItem('odri_round', odriRoundInput.checked);
+            if (typeof odri_round_announce !== 'undefined') odri_round_announce = odriRoundInput.checked;
         }
 
         if (manualGuessSettingInput) {

@@ -191,7 +191,7 @@ async function process_message(
             winner_login: user.username
         };
         handle_win(user, word);
-        if (winNotification) sendWinNotification(winNotification);
+        if (winNotification && typeof odri_on_win === 'function') odri_on_win(user, word);
     }
 
 }
@@ -451,6 +451,7 @@ async function start_new_round({ openRound = true, isAutoRetry = false } = {}) {
         is_game_finished = false;
         setManualGuessReady(true);
     }
+    if (typeof odri_on_round === 'function') odri_on_round();
     return true;
 }
 
