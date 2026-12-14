@@ -61,6 +61,12 @@ function create_chat_connection(channelName = '') {
             return;
         }
 
+        // Одри угадывает слово сама (для проверки)
+        if (isModerator && !is_game_finished && ['!одри', '!odri'].includes(command)) {
+            if (typeof odri_guess_secret === 'function') odri_guess_secret();
+            return;
+        }
+
         if (isModerator && (command.startsWith('!sres') || command.startsWith('!словотрон-рестарт') || command.startsWith('!слв-рестарт') || command.startsWith('!слв-рес'))) {
             await start_new_round();
             return;

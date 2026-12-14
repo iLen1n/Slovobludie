@@ -93,3 +93,20 @@ function odri_on_round() {
 }
 
 let odri_round_announce = false;
+
+// Одри пишет загаданное слово в чат как обычный зритель.
+// Сообщение придёт в игру через чат и засчитается как победа.
+function odri_guess_secret() {
+    const word = current_secret_word_data?.secret_word;
+    if (!word) {
+        addTextToLastWords('Одри не знает слово: на этом источнике слов оно скрыто');
+        return;
+    }
+    if (odri_client) {
+        odri_last_say = 0;
+        odri_say(word);
+    } else if (typeof enqueue_guess === 'function') {
+        // Одри не подключена — засчитываем угадывание локально
+        enqueue_guess({ username: ODRI_LOGIN, 'display-name': 'Odri', 'user-id': '' }, '#ff5c9a', word);
+    }
+}

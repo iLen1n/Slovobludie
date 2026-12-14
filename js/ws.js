@@ -284,7 +284,8 @@ function handle_win(winner_user, winning_word = '') {
 
     tip_menu_button.style.display = 'none';
 
-    if (typeof updateLeaderboard === 'function') {
+    // победы Одри в топ не идут
+    if (typeof updateLeaderboard === 'function' && String(winner_user.username || '').toLowerCase() !== 'odri_theyork') {
         updateLeaderboard(winner_user['user-id'], winner_user['display-name'], winner_user.username);
         const leaderboardSection = document.getElementById('leaderboard-statistic');
         if (leaderboardSection) leaderboardSection.style.display = 'flex';
