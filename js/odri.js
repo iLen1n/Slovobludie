@@ -11,10 +11,7 @@ let odri_last_say = 0;
 
 const ODRI_PHRASES = {
     win: [
-        'Одри довольна! @{user} угадал(а) слово «{word}» и становится котлеткой раунда 🐶',
-        '@{user}, гав-гав! «{word}» — правильно! Котлетка раунда найдена 🍖',
-        'Словоблудие окончено: @{user} назвал(а) «{word}». Писюнявчики, аплодируем 👏',
-        'Есть! «{word}» от @{user}. Занесла в мавзолейный список победителей 📜'
+        '@{user} угадывает слово! Это слово — {WORD}'
     ],
     tip: [
         'Подсказка от Одри: «{word}» (дистанция {distance}) 💡',
@@ -91,7 +88,7 @@ function odri_say(text) {
 function odri_on_win(user, word) {
     if (!win_notification_enable) return;
     if (!user || user.username === 'podskazka' || user.username === 'test') return;
-    odri_say(odri_pick(ODRI_PHRASES.win, { user: user['display-name'] || user.username, word }));
+    odri_say(odri_pick(ODRI_PHRASES.win, { user: user['display-name'] || user.username, WORD: String(word || '').toUpperCase() }));
 }
 
 function odri_on_tip(word, distance) {
