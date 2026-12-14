@@ -233,12 +233,6 @@ function loadSettings() {
         odriTokenInput.value = odri_get_token();
     }
 
-    if (!storedChannel) {
-        // по умолчанию — наш канал
-        channel_name = 'iLen1n';
-        if (channelInput) channelInput.value = channel_name;
-    }
-
     if (storedChannel) {
         channel_name = storedChannel;
         if (channelInput) channelInput.value = channel_name;
