@@ -502,13 +502,7 @@ nav li .ico {
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
 }
 
-/* кнопка сброса топа видна только при наведении (через «Взаимодействовать» в OBS) */
+/* кнопку сброса топа в OBS не показываем */
 .obs-overlay .obs-overlay-footer {
-    opacity: 0;
-    transition: opacity 0.2s ease;
-}
-
-.obs-overlay .obs-overlay-footer:hover,
-.obs-overlay .obs-overlay-footer:focus-within {
-    opacity: 1;
+    display: none !important;
 }

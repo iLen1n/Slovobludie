@@ -159,7 +159,7 @@ async function app() {
 
         if (ready) {
             // получение секретного слова и данных стримера параллельно
-            const roundPromise = start_new_round({ openRound: false });
+            const roundPromise = start_new_round({ openRound: false, restore: true });
             const expectedRoundGen = typeof round_start_gen === 'number' ? round_start_gen : 0;
             const [roundStarted, twitchUser] = await Promise.all([
                 roundPromise,

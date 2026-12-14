@@ -281,6 +281,7 @@ function handle_win(winner_user, winning_word = '') {
     is_game_finished = true;
     setManualGuessReady(false);
     winTime = Date.now();
+    if (typeof clear_round_state === 'function') clear_round_state();
 
     tip_menu_button.style.display = 'none';
 
@@ -390,7 +391,7 @@ function open_prepared_round(expectedGen) {
     return true;
 }
 
-async function start_new_round({ openRound = true, isAutoRetry = false } = {}) {
+async function start_new_round({ openRound = true, isAutoRetry = false, restore = false } = {}) {
     const gen = ++round_start_gen;
     cancel_round_restart_timers();
     if (!isAutoRetry) {
@@ -406,8 +407,16 @@ async function start_new_round({ openRound = true, isAutoRetry = false } = {}) {
     if (restartBtn) restartBtn.style.display = 'none';
 
     let newSecretId;
+    const restored = restore && typeof load_round_state === 'function' ? load_round_state() : null;
+    if (!restored && typeof clear_round_state === 'function') clear_round_state();
     try {
-        newSecretId = await generate_secret_word(() => gen === round_start_gen);
+        if (restored) {
+            newSecretId = restored.id;
+            current_secret_word_data = restored.secret || null;
+            console.log('Продолжаем сохранённый раунд');
+        } else {
+            newSecretId = await generate_secret_word(() => gen === round_start_gen);
+        }
     } catch (e) {
         console.error(e);
         if (gen !== round_start_gen) return false;
@@ -440,6 +449,7 @@ async function start_new_round({ openRound = true, isAutoRetry = false } = {}) {
     secret_word_id = newSecretId;
     console.log('Ключ игры: ', secret_word_id);
     reset_round();
+    if (restored && typeof apply_round_state === 'function') apply_round_state(restored);
 
     const winnerBlock = document.getElementById('winner');
     if (winnerBlock) winnerBlock.style.display = 'none';
@@ -450,7 +460,7 @@ async function start_new_round({ openRound = true, isAutoRetry = false } = {}) {
         if (leaderboardSection) leaderboardSection.style.display = 'none';
     }
 
-    sendWebhookEvent('game-new', {
+    if (!restored) sendWebhookEvent('game-new', {
         challenge_id: secret_word_id,
         secret_word: current_secret_word_data?.secret_word || null
     });
@@ -459,7 +469,7 @@ async function start_new_round({ openRound = true, isAutoRetry = false } = {}) {
         is_game_finished = false;
         setManualGuessReady(true);
     }
-    if (typeof odri_on_round === 'function') odri_on_round();
+    if (!restored && typeof odri_on_round === 'function') odri_on_round();
     return true;
 }
 
