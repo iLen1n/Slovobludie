@@ -613,3 +613,43 @@ body.panel-mode .panel-tabs {
 #settings .setting:has(#manual-guess-enable) {
     display: none;
 }
+
+/* крупные слова, без ников */
+.guessing .name,
+.guessing .last-words .name {
+    display: none !important;
+}
+
+.guessing .word-block {
+    justify-content: center;
+}
+
+.guessing .word {
+    font-size: 26px;
+}
+
+.guessing .best-match .msg:first-child .word {
+    font-size: 36px;
+}
+
+.guessing .last-words .word {
+    font-size: 20px;
+}
+
+.guessing .distance {
+    min-width: 58px;
+    height: 58px;
+    font-size: 18px;
+}
+
+.guessing .best-match .msg:first-child .distance {
+    min-width: 76px;
+    height: 76px;
+    font-size: 22px;
+}
+
+.guessing .last-words .distance {
+    min-width: 44px;
+    height: 44px;
+    font-size: 14px;
+}
