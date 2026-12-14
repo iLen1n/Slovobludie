@@ -658,3 +658,27 @@ body.panel-mode .panel-tabs {
 body.panel-mode:not(.odri-home) .odri-only {
     display: none !important;
 }
+
+/* подключение аккаунта для сообщений в чат */
+.chat-connect-btn {
+    background-color: #9146ff;
+    padding: 12px 18px;
+    font-size: 16px;
+}
+
+.chat-account-status {
+    margin-top: 8px;
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.chat-token-manual {
+    margin-top: 8px;
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.chat-token-manual summary {
+    cursor: pointer;
+    margin-bottom: 6px;
+}

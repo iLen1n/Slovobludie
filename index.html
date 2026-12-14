@@ -86,11 +86,9 @@
                     <li><b>!слв-подсказка</b> — подсказка сразу, без голосования</li>
                 </ul>
 
-                <div class="odri-only">
-                    <h2>Бот Одри</h2>
-                    <p>Одри пишет в чат о победах. Вставь в настройках её токен и сохрани, потом заново скопируй ссылку для OBS — токен будет внутри неё, поэтому не показывай эту ссылку на стриме. Если в чате режим «только для фолловеров», дай Одри модерку.</p>
-                    <p><b>!одри</b> — Одри сама пишет загаданное слово (для проверки, в топ не идёт). Только для модераторов.</p>
-                </div>
+                <h2>Сообщения в чат</h2>
+                <p>Игра может писать в чат: «@ник угадывает слово! Это слово — СЛОВО». В настройках нажми «Подключить Twitch» и войди в аккаунт, от имени которого будут сообщения, — свой или своего бота. Потом сохрани настройки и заново скопируй ссылку для OBS: доступ к аккаунту будет внутри неё, поэтому не показывай эту ссылку на стриме. Если пишет бот, а в чате режим «только для фолловеров», дай боту модерку.</p>
+                <p class="odri-only"><b>!одри</b> — Одри сама пишет загаданное слово (для проверки, в топ не идёт). Только для модераторов.</p>
             </div>
         </section>
         <section id="info" class="content-box">
@@ -124,26 +122,14 @@
                             <div class="title">Перезапуск игры после победы (секунды)</div>
                             <input type="number" id="restart-time" name="restart_time" placeholder="20" min="0">
                         </div>
-                        <div class="setting odri-only">
-                            <div class="title" title="OAuth-токен аккаунта odri_theyork со скоупами chat:read и chat:edit. Не показывай его на стриме!">Токен Odri (oauth, не светить!)</div>
-                            <input type="password" id="odri-token" name="odri_token" placeholder="oauth:xxxxxxxx" autocomplete="off">
-                        </div>
-                        <div class="setting">
-                            <div class="title" for="win-sound-url">Ссылка на звук победы</div>
-                            <input type="url" id="win-sound-url" name="win_sound_url"
-                                placeholder="Например: https://test.ru/win.mp3">
-                        </div>
-                    </div>
-                    <div class="ui-col">
-                        <div class="setting">
-                            <div class="title">Источник слов</div>
-                            <select id="game-backend" name="game_backend">
-                                <option value="kontekstno">контекстно.рф</option>
-                                <option value="wordgun">wordgun.ru</option>
-                            </select>
-                            <div id="backend-warning" class="backend-warning" style="display: none;"> ⚠️ wordgun.ru
-                                может работать некорректно с российских IP-адресов. Если игра не запускается,
-                                используйте VPN или выберите контекстно.рф. </div>
+                        <div class="setting chat-account">
+                            <div class="title" title="Аккаунт, от имени которого пишется сообщение о победе: твой или твоего бота.">Аккаунт для сообщений в чат</div>
+                            <button type="button" id="chat-connect-btn" class="chat-connect-btn">Подключить Twitch</button>
+                            <div id="chat-account-status" class="chat-account-status">Не подключено</div>
+                            <details class="chat-token-manual">
+                                <summary>Вставить токен вручную</summary>
+                                <input type="password" id="odri-token" name="odri_token" placeholder="oauth:xxxxxxxx" autocomplete="off">
+                            </details>
                         </div>
                         <div class="setting wordgun-setting" style="display: none;">
                             <div class="title">Сложность</div>
@@ -157,17 +143,17 @@
                                 <input type="checkbox" id="win-avatar-enable">
                             </div>
                         </div>
-                        <div class="setting checkbox-container odri-only">
+                        <div class="setting checkbox-container">
                             <label class="title" for="win-notification-enable"
-                                title='Пишет бот Odri (odri_theyork). Дай ей модерку, чтобы работало в режиме только для фоловеров.'>Odri
-                                сообщает о победе в чате?</label>
+                                title='Пишет подключённый аккаунт. Если это бот — дай ему модерку, чтобы работало в режиме только для фолловеров.'>Сообщать
+                                о победе в чате?</label>
                             <div>
                                 <input type="checkbox" id="win-notification-enable" checked>
                             </div>
                         </div>
-                        <div class="setting checkbox-container odri-only">
+                        <div class="setting checkbox-container">
                             <label class="title" for="odri-round-enable"
-                                title='Odri пишет в чат, когда загадано новое слово.'>Odri объявляет новый раунд?</label>
+                                title='Подключённый аккаунт пишет в чат, когда загадано новое слово.'>Объявлять новый раунд в чате?</label>
                             <div>
                                 <input type="checkbox" id="odri-round-enable">
                             </div>
