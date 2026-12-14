@@ -218,7 +218,7 @@ function addMatchWord(new_message, distance) {
 
     if (insertIndex === 0 && newDistance < 150) {
         if (sound_enable) {
-            const audio = new Audio('audio/slovotron-ding-1.mp3');
+            const audio = new Audio('audio/odri-close.mp3');
             audio.volume = 0.1;
             audio.play().catch(e => console.error('Ошибка воспроизведения звука:', e));
         }
@@ -272,10 +272,8 @@ function play_win_sound() {
         audio.play().catch(e => console.error('Ошибка воспроизведения звука победы:', e));
     };
 
-    play(DEFAULT_WIN_SOUND_URL);
-    if (win_sound_url) {
-        play(win_sound_url);
-    }
+    // свой звук из настроек заменяет стандартный
+    play(win_sound_url || DEFAULT_WIN_SOUND_URL);
 }
 
 function handle_win(winner_user, winning_word = '') {
