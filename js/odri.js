@@ -3,7 +3,7 @@
 // или из настроек (localStorage). Токен никогда не попадает в query-строку.
 
 // Client ID приложения odri_theyork_bot на dev.twitch.tv (публичный, не секрет)
-const TWITCH_CLIENT_ID = '';
+const TWITCH_CLIENT_ID = 'j5p9ivhy3h3krju6m12qcfuvuh3xai';
 const ODRI_LOGIN = 'odri_theyork';
 const ODRI_TOKEN_KEY = 'odri_token';
 const ODRI_LOGIN_KEY = 'odri_login';
