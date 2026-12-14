@@ -13,10 +13,6 @@ const ODRI_PHRASES = {
     win: [
         '@{user} угадывает слово! Это слово — {WORD}'
     ],
-    tip: [
-        'Подсказка от Одри: «{word}» (дистанция {distance}) 💡',
-        'Принюхалась и нашла подсказку: «{word}», дистанция {distance} 🐾'
-    ],
     round: [
         'Новое слово загадано! Пишите слова в чат, писюнявчики 🧠',
         'Одри загадала новое слово. Гадаем! 🎀'
@@ -89,10 +85,6 @@ function odri_on_win(user, word) {
     if (!win_notification_enable) return;
     if (!user || user.username === 'podskazka' || user.username === 'test') return;
     odri_say(odri_pick(ODRI_PHRASES.win, { user: user['display-name'] || user.username, WORD: String(word || '').toUpperCase() }));
-}
-
-function odri_on_tip(word, distance) {
-    odri_say(odri_pick(ODRI_PHRASES.tip, { word, distance }));
 }
 
 function odri_on_round() {
