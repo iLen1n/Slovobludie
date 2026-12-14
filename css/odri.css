@@ -506,3 +506,110 @@ nav li .ico {
 .obs-overlay .obs-overlay-footer {
     display: none !important;
 }
+
+/* ---------- страница в браузере: инструкция и настройки ---------- */
+
+.panel-tabs,
+.panel-page {
+    display: none;
+}
+
+body.panel-mode nav,
+body.panel-mode #info,
+body.panel-mode #tip-progress,
+body.panel-mode .win-layer,
+body.panel-mode .restart-timer,
+body.panel-mode #manual-guess,
+body.panel-mode .guessing,
+body.panel-mode footer.tech-things,
+body.panel-mode .obs-overlay-footer {
+    display: none !important;
+}
+
+body.panel-mode .page-width {
+    max-width: 760px;
+    padding: 0 16px;
+}
+
+body.panel-mode .panel-tabs {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 24px;
+    padding: 6px;
+    background: var(--steel);
+    border-radius: 999px;
+    width: fit-content;
+}
+
+.panel-tab {
+    width: auto;
+    padding: 10px 22px;
+    background: transparent;
+    color: var(--muted);
+    font-size: 16px;
+}
+
+.panel-tab:hover {
+    color: var(--text);
+    filter: none;
+    transform: none;
+}
+
+.panel-tab.active {
+    background: var(--bow);
+    color: #fff;
+}
+
+#instructions .text {
+    max-width: 62ch;
+    font-size: 17px;
+    line-height: 1.6;
+    padding-bottom: 40px;
+}
+
+#instructions h2 {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 20px;
+    color: var(--cream);
+    margin: 28px 0 10px;
+}
+
+#instructions h2:first-child {
+    margin-top: 0;
+}
+
+#instructions p {
+    margin-bottom: 10px;
+    color: var(--text);
+}
+
+#instructions ol,
+#instructions ul {
+    padding-left: 22px;
+    margin-bottom: 10px;
+}
+
+#instructions ol { list-style: decimal; }
+#instructions ul { list-style: disc; }
+
+#instructions li {
+    margin-bottom: 6px;
+}
+
+#instructions li::marker {
+    color: var(--tan);
+}
+
+#instructions b {
+    color: var(--cream);
+}
+
+#settings .setting input[type="checkbox"] {
+    accent-color: var(--bow);
+}
+
+/* поле ручного ввода не нужно: в браузере игры нет */
+#settings .setting:has(#manual-guess-enable) {
+    display: none;
+}

@@ -157,6 +157,12 @@ async function app() {
         streamerUser = null;
         const ready = loadSettings();
 
+        // В обычном браузере игры нет — только инструкция и настройки. Игра идёт в OBS.
+        if (typeof show_control_page === 'function' && !document.body.classList.contains('obs-overlay')) {
+            show_control_page();
+            return;
+        }
+
         if (ready) {
             // получение секретного слова и данных стримера параллельно
             const roundPromise = start_new_round({ openRound: false, restore: true });
