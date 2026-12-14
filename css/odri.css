@@ -479,3 +479,36 @@ nav li .ico {
 .guessing .last-words .msg:nth-child(n+4) {
     display: none;
 }
+
+/* OBS: экран победы ложится поверх списка, высота оверлея не меняется */
+.obs-overlay .page-width {
+    position: relative;
+}
+
+.obs-overlay .win-layer {
+    position: absolute;
+    top: 80px;
+    left: 0;
+    right: 0;
+    z-index: 5;
+}
+
+.obs-overlay .win-layer > section {
+    margin-bottom: 18px;
+}
+
+.obs-overlay #leaderboard,
+.obs-overlay #statistic {
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+
+/* кнопка сброса топа видна только при наведении (через «Взаимодействовать» в OBS) */
+.obs-overlay .obs-overlay-footer {
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.obs-overlay .obs-overlay-footer:hover,
+.obs-overlay .obs-overlay-footer:focus-within {
+    opacity: 1;
+}
