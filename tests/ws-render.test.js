@@ -103,7 +103,7 @@ function setupTestContext() {
 test('message_template produces normal html for non-banwords', () => {
     const { message_template } = setupTestContext();
     const html = message_template('яблоко', 250, 'Viewer1', '#FF0000');
-    assert.ok(html.includes('<div class="msg" data-distance="250">'));
+    assert.ok(html.includes('<div class="msg heat-warm" data-distance="250">'));
     assert.ok(html.includes('<div class="word">яблоко</div>'));
     assert.ok(!html.includes('banword'));
 });
@@ -111,7 +111,7 @@ test('message_template produces normal html for non-banwords', () => {
 test('message_template produces banword class and blurred html for banwords', () => {
     const { message_template } = setupTestContext();
     const html = message_template('чурка', 100, 'Viewer1', '#FF0000');
-    assert.ok(html.includes('<div class="msg banword" data-distance="100">'));
+    assert.ok(html.includes('<div class="msg heat-hot banword" data-distance="100">'));
     assert.ok(html.includes('<span class="banword-text"><span class="banword-first">ч</span><span class="banword-blur">урка</span></span>'));
 });
 

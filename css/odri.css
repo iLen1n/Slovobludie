@@ -1,0 +1,451 @@
+/* ===== Словоблудие: оформление «Одри» =====
+   Цвета йорка: стальной синий + рыжий подпал, плюс розовый бантик. */
+
+:root {
+    --night: #18212e;   /* фон */
+    --steel: #26344a;   /* панели */
+    --coat: #4b6283;    /* линии, холодное */
+    --tan: #d79b4f;     /* рыжий подпал */
+    --cream: #f3d9b1;   /* светлый подпал, текст-акцент */
+    --bow: #ff5c9a;     /* бантик */
+    --text: #eef1f6;
+    --muted: #93a3bb;
+    --display: "Unbounded", "Golos Text", sans-serif;
+    --body: "Golos Text", "Google Sans", sans-serif;
+}
+
+body {
+    background-color: var(--night);
+    background-image: radial-gradient(circle at 1px 1px, rgba(147, 163, 187, 0.08) 1px, transparent 0);
+    background-size: 22px 22px;
+    color: var(--text);
+    font-family: var(--body);
+    font-size: 19px;
+}
+
+.page-width {
+    max-width: 880px;
+}
+
+/* ---------- шапка ---------- */
+
+header.main {
+    padding: 28px 0 22px;
+    border-bottom: 2px dashed rgba(75, 98, 131, 0.6);
+    margin-bottom: 28px;
+}
+
+.logo {
+    gap: 14px;
+    color: var(--text);
+}
+
+.logo .icon {
+    display: flex;
+    transform: rotate(-12deg);
+}
+
+.logo:hover .icon {
+    animation: none;
+    transform: rotate(8deg);
+    transition: transform 0.25s ease;
+}
+
+.logo .brand {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.05;
+}
+
+.logo h1 {
+    font-family: var(--display);
+    font-weight: 900;
+    font-size: 34px;
+    letter-spacing: -0.5px;
+    color: var(--cream);
+}
+
+.logo .host {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--bow);
+    margin-top: 4px;
+}
+
+nav {
+    font-size: 22px;
+}
+
+nav ul {
+    gap: 8px;
+}
+
+nav li {
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    border: 2px solid var(--coat);
+    background: var(--steel);
+}
+
+nav li:hover {
+    background-color: var(--steel);
+    border-color: var(--tan);
+}
+
+nav li:hover span {
+    transform: scale(1.12);
+}
+
+#menu-timer {
+    width: auto;
+    border-radius: 24px;
+    padding: 0 14px;
+    font-family: var(--display);
+    font-weight: 700;
+    color: var(--cream);
+    border-color: var(--bow);
+    line-height: 44px;
+    text-align: center;
+}
+
+#info {
+    text-align: left;
+    color: var(--muted);
+    font-size: 17px;
+    max-width: 640px;
+    margin-left: 0;
+}
+
+/* ---------- угадывания ---------- */
+
+.guessing {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    gap: 28px;
+}
+
+.guessing > * {
+    min-width: 0;
+}
+
+.guessing .best-match { order: 1; }
+.guessing .last-words { order: 2; }
+
+.guessing .msg .msg-content {
+    background-color: var(--steel);
+    border: none;
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+.guessing .msg.last-words { border: none; }
+
+.guessing .word-and-distance {
+    justify-content: flex-start;
+    gap: 14px;
+    padding: 10px 14px 12px 10px;
+}
+
+.guessing .word-block {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.guessing .word {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 19px;
+    text-transform: none;
+    text-shadow: none;
+    overflow-wrap: anywhere;
+}
+
+/* кружок «нюха» с дистанцией */
+.guessing .distance {
+    order: -1;
+    flex-shrink: 0;
+    min-width: 54px;
+    height: 54px;
+    padding: 0 6px;
+    border-radius: 27px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 16px;
+    text-shadow: none;
+    background: var(--heat, var(--coat));
+    color: var(--heat-ink, var(--text));
+}
+
+/* полоска близости внизу карточки */
+.guessing .bg {
+    position: absolute;
+    top: auto;
+    bottom: 0;
+    left: 0;
+    height: 4px;
+    border-radius: 0 4px 4px 0;
+    background: var(--heat, var(--coat));
+}
+
+.guessing .name {
+    position: static;
+    margin: 2px 0 0;
+    display: block;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--nick, var(--muted));
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.guessing .last-words .name { display: block; }
+
+.heat-win  { --heat: #ffd166; --heat-ink: #3a2600; }
+.heat-hot  { --heat: var(--bow); --heat-ink: #fff; }
+.heat-warm { --heat: var(--tan); --heat-ink: #2b1a07; }
+.heat-cool { --heat: #6f8fb8; --heat-ink: #fff; }
+.heat-cold { --heat: #3a4b64; --heat-ink: var(--muted); }
+
+/* самое близкое слово — крупно */
+.guessing .best-match .msg:first-child .msg-content {
+    box-shadow: 0 0 0 3px var(--heat, var(--coat));
+}
+
+.guessing .best-match .msg:first-child .word-and-distance {
+    padding: 16px 18px 18px 14px;
+}
+
+.guessing .best-match .msg:first-child .word {
+    font-size: 28px;
+    font-weight: 900;
+}
+
+.guessing .best-match .msg:first-child .distance {
+    min-width: 72px;
+    height: 72px;
+    border-radius: 36px;
+    font-size: 21px;
+}
+
+/* лента чата справа — компактнее */
+.guessing .last-words .word-and-distance {
+    padding: 7px 12px 9px 8px;
+    gap: 10px;
+}
+
+.guessing .last-words .word {
+    font-size: 15px;
+}
+
+.guessing .last-words .distance {
+    min-width: 40px;
+    height: 40px;
+    font-size: 13px;
+}
+
+.guessing .last-words .name {
+    font-size: 12px;
+}
+
+/* служебные строки ленты (подсказки, кулдауны) */
+.guessing .last-words .msg:not([data-distance]) .word {
+    font-family: var(--body);
+    font-weight: 500;
+    color: var(--muted);
+}
+
+.guessing .msg.repeated .distance {
+    opacity: 0.55;
+}
+
+/* ---------- кнопки и поля ---------- */
+
+.button,
+button,
+input[type="button"],
+input[type="submit"] {
+    border-radius: 999px;
+    background-color: var(--bow);
+    color: #fff;
+    font-family: var(--body);
+    font-weight: 700;
+    box-shadow: none;
+}
+
+.button:hover,
+button:hover,
+input[type="button"]:hover,
+input[type="submit"]:hover {
+    box-shadow: none;
+    filter: brightness(1.08);
+}
+
+.button:disabled,
+button:disabled,
+input[type="button"]:disabled,
+input[type="submit"]:disabled {
+    background-color: #3a4b64;
+    color: var(--muted);
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+nav li:focus-visible {
+    outline: 3px solid var(--cream);
+    outline-offset: 2px;
+}
+
+.reset-btn {
+    background-color: var(--steel);
+    border: 1px solid var(--coat);
+}
+
+#manual-guess-form {
+    background-color: var(--steel);
+    border-radius: 999px;
+    padding: 8px;
+}
+
+#manual-guess-input {
+    border-radius: 999px;
+    background: var(--night);
+    border-color: var(--coat);
+    padding-left: 20px;
+}
+
+/* ---------- победа ---------- */
+
+#winner {
+    background: var(--cream);
+    color: #2b1a07;
+    border-radius: 28px;
+    padding: 26px 40px;
+    box-shadow: 0 0 0 6px var(--bow);
+}
+
+#winner .title {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 18px;
+    color: #8a5a1f;
+}
+
+#winner .winner-name {
+    font-family: var(--display);
+    font-weight: 900;
+    color: #c2185b;
+}
+
+/* ---------- топ и статистика ---------- */
+
+#leaderboard,
+#statistic {
+    background-color: var(--steel);
+    border-radius: 20px;
+    border-top: 6px solid var(--tan);
+}
+
+#statistic {
+    border-top-color: var(--coat);
+}
+
+#leaderboard .title,
+#statistic .title {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 19px;
+    color: var(--cream);
+}
+
+.leaderboard-item {
+    border-bottom: 1px dashed rgba(147, 163, 187, 0.3);
+}
+
+.leaderboard-item .rank {
+    color: var(--tan);
+    font-family: var(--display);
+}
+
+.leaderboard-item .score {
+    color: var(--bow);
+    font-family: var(--display);
+}
+
+/* ---------- подсказка ---------- */
+
+#tip-progress .bar {
+    background-color: var(--steel);
+    border-radius: 999px;
+}
+
+#tip-progress-fill {
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--tan), var(--bow));
+}
+
+#tip-progress .count {
+    background-color: var(--night);
+    border-radius: 999px;
+}
+
+/* ---------- настройки ---------- */
+
+#settings .main-settings-box,
+#settings .obs-link-box,
+#settings .bg-settings-box {
+    background-color: var(--steel);
+    border-radius: 20px;
+}
+
+#settings input[type="text"],
+#settings input[type="number"],
+#settings input[type="url"],
+#settings input[type="password"],
+#settings select {
+    background-color: var(--night);
+    border-color: var(--coat);
+    border-radius: 12px;
+}
+
+#settings input[type="checkbox"] {
+    accent-color: var(--bow);
+}
+
+/* ---------- фон, оверлей ---------- */
+
+body.has-custom-bg .guessing .msg .msg-content {
+    background-color: rgba(38, 52, 74, 0.85);
+}
+
+body.has-custom-bg #info,
+body.has-custom-bg #leaderboard,
+body.has-custom-bg #statistic {
+    background-color: rgba(38, 52, 74, 0.85);
+}
+
+.obs-overlay header.main {
+    border-bottom: none;
+    margin-bottom: 10px;
+}
+
+@media (max-width: 800px) {
+    .guessing {
+        grid-template-columns: 1fr;
+    }
+    .logo h1 { font-size: 26px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .guessing .msg { animation-duration: 0.01ms; }
+}

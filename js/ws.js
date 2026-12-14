@@ -232,23 +232,32 @@ function addMatchWord(new_message, distance) {
     }
 }
 
+function distance_heat(distance) {
+    // «нюх» Одри: чем ближе слово, тем горячее
+    if (distance === 1) return 'heat-win';
+    if (distance <= 150) return 'heat-hot';
+    if (distance <= 550) return 'heat-warm';
+    if (distance <= 1400) return 'heat-cool';
+    return 'heat-cold';
+}
+
 function message_template(word, distance, name, nickname_color) {
 
-    const width = Math.max(0, 100 - (distance / 2800) * 100);
-    const distance_color = getDistanceColor(distance);
+    const closeness = Math.max(2, 100 - (distance / 2800) * 100);
+    const heat = distance_heat(distance);
     const banword_class = is_banword(word) ? ' banword' : '';
 
     return `
-        <div class="msg${banword_class}" data-distance="${distance}">
+        <div class="msg ${heat}${banword_class}" data-distance="${distance}">
             <div class="msg-content">
-                <div class="bg" style="width: ${width}%; background: ${distance_color}"></div>
                 <div class="word-and-distance">
-                    <div class="word">${render_word_html(word)}</div>
                     <div class="distance">${distance}</div>
+                    <div class="word-block">
+                        <div class="word">${render_word_html(word)}</div>
+                        <div class="name" style="--nick: ${nickname_color}">${name}</div>
+                    </div>
                 </div>
-                <div class="name" style="color: ${nickname_color}; white-space: nowrap;">
-                    <span>${name}</span>
-                </div>
+                <div class="bg" style="width: ${closeness}%"></div>
             </div>
         </div>
     `;

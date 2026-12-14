@@ -13,14 +13,14 @@
     <link rel="stylesheet" href="css/settings.css?v=__ASSETS_VERSION__">
     <link rel="stylesheet" href="css/leaderboard.css?v=__ASSETS_VERSION__">
     <link rel="stylesheet" href="css/tips.css?v=__ASSETS_VERSION__">
-    <link rel="stylesheet" href="css/ilen1n.css?v=__ASSETS_VERSION__">
+    <link rel="stylesheet" href="css/odri.css?v=__ASSETS_VERSION__">
     <!-- Взаимодействие с твичом -->
     <script src="js/libs/tmi-v1.8.5.min.js"></script>
     <!-- Эффекты конфети -->
     <script src="js/libs/tsparticles.confetti.bundle-v3.9.1.min.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&family=Rubik+Mono+One&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&family=Unbounded:wght@500;700;900&family=Golos+Text:wght@400;500;700&display=swap" rel="stylesheet">
 </head>
 
 <body>
@@ -29,8 +29,8 @@
         <header class="main">
             <a href="./" class="logo" title="Словоблудие"
                 onclick="return confirm('Вы уверены, что хотите сбросить текущую игру?')">
-                <span class="icon">🐶</span>
-                <h1>СЛОВОБЛУДИЕ</h1>
+                <span class="icon" aria-hidden="true"><svg viewBox="0 0 64 40" width="58" height="36"><path d="M32 20 L6 4 Q0 2 1 10 L3 30 Q4 38 10 35 Z" fill="#ff5c9a"/><path d="M32 20 L58 4 Q64 2 63 10 L61 30 Q60 38 54 35 Z" fill="#ff5c9a"/><path d="M32 20 L10 10 L12 28 Z M32 20 L54 10 L52 28 Z" fill="#d6336c" opacity=".55"/><circle cx="32" cy="20" r="8" fill="#ff86b4"/></svg></span>
+                <span class="brand"><h1>Словоблудие</h1><span class="host">загадывает Одри</span></span>
                 <!-- <span class="text">СЛОВОТРОН</span> -->
                 <!-- <span class="level">9000</span> -->
             </a>
@@ -56,13 +56,13 @@
             </nav>
         </header>
         <section id="info" class="content-box">
-            <div>Привет, писюнявчики 👋 Ильич загадал слово — пишите в чат любые слова. Чем меньше цифра справа от слова,
+            <div>Привет, писюнявчики 👋 Одри загадала слово — пишите в чат любые слова. Чем меньше цифра справа от слова,
                 тем ближе вы к отгадке. Кто угадает — станет котлеткой раунда! <span id="test-win-btn">🍖</span></div>
         </section>
         <section id="tip-progress" class="content-box">
             <div class="bar">
                 <div class="label">!подсказка</div>
-                <div class="bulb">💡</div>
+                <div class="bulb">🐾</div>
                 <div id="tip-progress-fill"></div>
                 <div class="count">
                     <div id="tip-count-current">0</div>
