@@ -24,7 +24,7 @@ body {
 }
 
 .page-width {
-    max-width: 880px;
+    max-width: 640px;
 }
 
 /* ---------- шапка ---------- */
@@ -125,8 +125,8 @@ nav li:hover span {
 
 .guessing {
     display: grid;
-    grid-template-columns: 3fr 2fr;
-    gap: 28px;
+    grid-template-columns: 1fr;
+    gap: 18px;
 }
 
 .guessing > * {
@@ -460,4 +460,22 @@ nav li .ico {
     width: 30px;
     height: 30px;
     display: block;
+}
+
+/* один столбец: сверху топ слов, снизу 3 последних */
+.guessing .best-match .msg:nth-child(n+8) {
+    display: none;
+}
+
+.guessing .last-words {
+    padding-top: 16px;
+    border-top: 2px dashed rgba(75, 98, 131, 0.6);
+}
+
+.guessing .last-words:empty {
+    display: none;
+}
+
+.guessing .last-words .msg:nth-child(n+4) {
+    display: none;
 }
