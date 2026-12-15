@@ -2,8 +2,8 @@
 // Токен берётся из адреса страницы (#odri_token=... или #access_token=... после входа через Twitch)
 // или из настроек (localStorage). Токен никогда не попадает в query-строку.
 
-// Client ID приложения odri_theyork_bot на dev.twitch.tv (публичный, не секрет)
-const TWITCH_CLIENT_ID = 'j5p9ivhy3h3krju6m12qcfuvuh3xai';
+// Client ID приложения Slovobludie на dev.twitch.tv (публичный, не секрет)
+const TWITCH_CLIENT_ID = 'ksm84c77yr7f8pdg3b0dut23gs4n12';
 const ODRI_LOGIN = 'odri_theyork';
 const ODRI_TOKEN_KEY = 'odri_token';
 const ODRI_LOGIN_KEY = 'odri_login';
