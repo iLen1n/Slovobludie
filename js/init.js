@@ -1,3 +1,6 @@
+const TOP_COMMAND_COOLDOWN_MS = 60 * 1000;
+let last_top_command_time = 0;
+
 let streamerUser = null;
 let app_init_gen = 0;
 
@@ -45,7 +48,12 @@ function create_chat_connection(channelName = '') {
 
         const command = message.trim().toLowerCase();
         if (['!слв-топ', '!словотрон-топ'].includes(command)) {
-            showLeaderboardTemporarily();
+            // не чаще раза в минуту
+            const now = Date.now();
+            if (now - last_top_command_time >= TOP_COMMAND_COOLDOWN_MS) {
+                last_top_command_time = now;
+                showLeaderboardTemporarily();
+            }
             return;
         }
 
